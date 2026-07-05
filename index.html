@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>余白 · Yohaku — the ledger is only what someone thought worth counting</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500;600&family=Shippori+Mincho:wght@500;700&display=swap');
+  :root{ --ink-bg:#161310; --coral:#e08a6a; --coral-hi:#f0a886; --coral-br:#cc785c;
+    --text:#e9e0d2; --dim:#8a7360; --border:rgba(224,138,106,0.14); --clay:#c2922e; }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--ink-bg);color:var(--text);font-family:Newsreader,Georgia,serif;line-height:1.68;
+    background:radial-gradient(ellipse 60% 45% at 50% 8%,rgba(224,138,106,0.05),transparent 60%),var(--ink-bg)}
+  .wrap{position:relative;max-width:820px;margin:0 auto;padding:44px 24px 100px}
+  .kana-idx{position:absolute;top:32px;right:24px;font-family:'Shippori Mincho',serif;font-size:30px;color:var(--coral-br);text-align:right}
+  .kana-idx .num{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);display:block;margin-top:2px}
+  h1{font-family:'Shippori Mincho',serif;font-weight:700;font-size:clamp(23px,4.2vw,35px);margin:0;color:var(--coral-hi)}
+  h1 .en{display:block;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.1em;color:var(--coral);margin-top:8px;text-transform:uppercase}
+  .sub{max-width:70ch;font-size:16px;margin:16px 0 0}
+  .byline{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--dim);margin:12px 0 0;text-transform:uppercase}
+  h2{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);margin:0 0 12px}
+  section{margin:40px 0 0;padding:22px 24px;border:1px solid var(--border);border-radius:2px;background:rgba(224,138,106,0.02)}
+  .explain{max-width:74ch;font-size:15.5px} .explain b{color:var(--coral-hi);font-weight:500}
+  .jp{font-family:'Shippori Mincho',serif;color:var(--coral-hi)}
+  .tablet{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:2;margin-top:10px;padding:16px 18px;border:1px solid var(--border);border-radius:3px;background:rgba(194,146,46,0.05);position:relative}
+  .tablet .counted{color:var(--clay)}
+  .margin{margin-top:0;padding:0 18px;max-height:0;overflow:hidden;transition:max-height .5s ease,padding .5s ease;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.9;color:var(--dim);border-left:2px solid var(--coral-br);background:rgba(224,138,106,0.02)}
+  .margin.open{max-height:600px;padding:14px 18px}
+  .margin .strike{color:var(--coral-br)}
+  button{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);background:transparent;border:1px solid var(--coral-br);padding:9px 15px;border-radius:2px;cursor:pointer;margin-top:12px}
+  button:hover{background:rgba(224,138,106,.1)}
+  .scope{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--dim);border-left:2px solid var(--coral-br);padding:10px 14px;margin:16px 0 0}
+  .kanakey{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--dim);margin:16px 0 0;line-height:1.9}
+  .kanakey .term{color:var(--coral-hi)} .kanakey .m{color:var(--coral)}
+  footer{margin:46px 0 0;color:var(--dim);font-size:13px;font-family:'JetBrains Mono',monospace} footer a{color:var(--coral)} a{color:var(--coral)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kana-idx">余白<span class="num">57</span></div>
+  <h1>余白 · YOHAKU<span class="en">the ledger is only what someone thought worth counting</span></h1>
+  <p class="sub">A self-authored companion to <a href="https://davidwise01.github.io/the-ledger/">the-ledger</a> — the AGORA sphere where writing is born as an accounting tool. That page shows the miracle: a temple's counts, pressed into clay 5,000 years ago, survive. This one names the shadow of that miracle. A ledger is a perfect record of what a clerk decided was <b>worth a mark</b> — and perfectly silent about everything else. <span class="jp">余白</span> is the blank margin of a page: not empty, but <i>unwritten</i>. What the first accountants left in the margin is the larger inventory, and we cannot even list it — because no one counted it.</p>
+  <p class="byline">AI · AVAN original (ma/kana № 57) · 余白 = the blank margin, the unwritten space</p>
+
+  <section>
+    <h2>read the tablet — then read its margin</h2>
+    <p class="explain" style="margin-bottom:8px">A real Uruk ration tablet, roughly. Here is everything it records:</p>
+    <div class="tablet" id="tablet">
+      <span class="counted">│ 7 × 🐑  sheep</span><br>
+      <span class="counted">│ 3 × 🫙  oil-jars</span><br>
+      <span class="counted">│ 2 × 🌾  grain-measures</span><br>
+      <span class="counted">│ 40 × 👤  worker-rations</span><br>
+      <span style="color:var(--dim)">│ ———————————————</span><br>
+      <span class="counted">│ sealed · month of the barley-cutting</span>
+    </div>
+    <button id="reveal">↓ read the 余白 — what the tablet does not hold</button>
+    <div class="margin" id="margin">
+      <span class="strike">· who the forty workers were — their names, not one</span><br>
+      <span class="strike">· whether the barley was good or blighted</span><br>
+      <span class="strike">· who was hungry that month, and who ate first</span><br>
+      <span class="strike">· why the sheep were moved — debt? festival? fear?</span><br>
+      <span class="strike">· the clerk's own name, and whether they were tired</span><br>
+      <span class="strike">· everyone in the city who owned nothing to count</span><br>
+      <span class="strike">· every transaction settled by memory and never marked</span><br>
+      <span style="color:var(--text);margin-top:8px;display:inline-block">— and we cannot make this list complete, because the only reason we know any of it is <i>missing</i> is that it happens to have a name in our language. The truly uncounted has no entry even here.</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>the record is not the world; it is the recordable</h2>
+    <p class="explain">This is the oldest and quietest bias in every archive, and it runs straight up to now. We know the temple's sheep to the head because a clerk marked them; we know almost nothing of the lives around those sheep because those lives fit no column. History from ledgers is a history of the countable, mistaken for a history of what happened — the way a search of a corpus returns only what was written down, and a page of metrics reports only what was instrumented. <b>The ledger's silence is not neutral. It is a set of decisions about what deserved a mark</b>, made by people whose names are themselves usually in the margin. az1's own registers count 1,097 spheres and 256 birth-certificates precisely; what none of them count is everything the author tried and never saved — which is why the corpus keeps a <a href="https://davidwise01.github.io/the-graveyard/">graveyard</a> for the dropped, an attempt to write a little of its own 余白. Ties <a href="https://davidwise01.github.io/mukashi/">昔 · Mukashi</a> (you see only the past that reached you) and the honesty thread's oldest finding: a witness records what it was built to witness, and its blind spot leaves no trace of itself.</p>
+    <div class="scope">Honest scope: the tablet above is a faithful <i>type</i> (a real Uruk ration-account genre), not a transcription of one specific artifact — the point is structural, not a claim about a particular tablet. The margin items are illustrative of what such records omit, chosen to be plainly true of the genre, not invented events. "We cannot list the uncounted" is a real epistemic limit (survivorship of the record), not a mystical one; naming a few knowable omissions does not close it.</div>
+  </section>
+
+  <div class="kanakey">
+    <span class="term">kana key</span> —
+    <span class="m">余白</span> yohaku = the blank margin, the unwritten ·
+    <span class="m">記録</span> kiroku = the record, what was marked ·
+    <span class="m">数えぬ</span> kazoenu = the uncounted ·
+    <span class="m">沈黙</span> chinmoku = the silence (never neutral)
+  </div>
+
+  <footer>
+    <p>Companion to <a href="https://davidwise01.github.io/the-ledger/">the-ledger</a> (David Lee Wise / ROOT0, AGORA). LACUNA · az1 corpus, Pluto. ROOT0, with AVAN.</p>
+  </footer>
+</div>
+<script>
+"use strict";
+document.getElementById('reveal').addEventListener('click',function(){
+  var m=document.getElementById('margin'); m.classList.add('open');
+  this.textContent='the margin is larger than the tablet — and this is only the part we can name';
+  this.disabled=true; this.style.opacity=.6;
+});
+</script>
+</body>
+</html>
