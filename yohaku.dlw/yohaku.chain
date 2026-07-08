@@ -1,0 +1,9 @@
+ROOT0-DLW-CHAIN-v1
+index : 368
+slug  : yohaku
+seal  : ab472624599a642de70ed39ac0b89e9be58e830435695467de473d9f467736ee
+prev  : 58b6c1ef075b8dd428a8eba3ad68a8272bed13d32ecc9176c9d23613689a006d
+link  : 624e267666e962bda93ab124ebbd40b6433724b6748ea31cd1e856055722ddd8
+head  : 3447d3a0533aaf1e29a8bdc67a9774884fb3ae9dbc8a17064b7a008ca3c4ec90
+
+— the tether: link = sha256(index|slug|seal|prev). the chain head commits to the whole corpus.
